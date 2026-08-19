@@ -1,0 +1,69 @@
+{% extends "core/base.html" %}
+{% block title %}{{ guia.titulo }}{% endblock %}
+{% block content %}
+<a href="{% url 'core:guias_list' %}" class="text-decoration-none">&larr; volver a guías</a>
+
+<div class="card p-4 mt-3">
+  <span class="badge bg-secondary mb-2" style="width:fit-content">{{ guia.get_tipo_display }}</span>
+  <h3>{{ guia.titulo }}</h3>
+  <p class="text-muted">{{ guia.resumen }}</p>
+
+  <div class="mb-2">
+    {% for d in guia.diagnosticos.all %}<span class="badge bg-primary me-1">{{ d.nombre }}</span>{% endfor %}
+    {% for s in guia.situaciones.all %}<span class="badge bg-light text-dark border me-1">{{ s.icono }} {{ s.nombre }}</span>{% endfor %}
+  </div>
+
+  <hr>
+
+  {% if guia.tipo == "RUTINA" %}
+    <ol class="list-group list-group-numbered">
+      {% for paso in guia.pasos %}
+        <li class="list-group-item">{{ paso }}</li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    {% for parrafo in guia.contenido.splitlines %}
+      {% if parrafo %}<p>{{ parrafo }}</p>{% endif %}
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% if especialistas_recomendados %}
+<div class="mt-4">
+  <h5><span class="badge badge-ods3">ODS 3</span> Especialistas recomendados en tu comuna</h5>
+  <div class="row g-2 mt-1">
+    {% for e in especialistas_recomendados %}
+    <div class="col-md-6">
+      <div class="card p-3">
+        <strong>{{ e.nombre }}</strong>
+        <small class="text-muted">{{ e.get_especialidad_display }} · {{ e.telefono|default:"sin teléfono" }}</small>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No hay especialistas de esa área cargados en tu comuna todavía.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="mt-4">
+  <h5>💬 Comentarios ({{ comentarios|length }})</h5>
+  <p class="text-muted">Cuenta tu experiencia con esta situación, o pide ayuda si algo no te está resultando.</p>
+
+  <form method="post" class="mb-3">
+    {% csrf_token %}
+    {{ form.texto }}
+    <button class="btn btn-primary btn-sm mt-2" type="submit">Comentar</button>
+  </form>
+
+  {% for c in comentarios %}
+    <div class="card p-3 mb-2">
+      <strong>{{ c.autor.first_name|default:c.autor.username }}</strong>
+      <small class="text-muted">{{ c.creado|date:"d-m-Y H:i" }}</small>
+      <p class="mb-0 mt-1">{{ c.texto }}</p>
+    </div>
+  {% empty %}
+    <p class="text-muted">Todavía no hay comentarios. ¡Sé el primero en compartir tu experiencia!</p>
+  {% endfor %}
+</div>
+{% endblock %}

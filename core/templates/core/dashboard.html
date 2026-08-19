@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block title %}Mi dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-1">Hola, {{ familia.usuario.first_name|default:familia.usuario.username }} 👋</h3>
+<p class="text-muted mb-4">Comuna: {{ familia.comuna }}</p>
+
+<h5 class="mb-3">Mis hijos/as</h5>
+<div class="row g-3">
+  {% for hijo in hijos %}
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h5>{{ hijo.nombre }}</h5>
+      <span class="badge bg-secondary mb-2">{{ hijo.get_diagnostico_display }}</span>
+      <a href="{% url 'core:hijo_detail' hijo.id %}" class="btn btn-sm btn-primary mt-2">Ver ficha</a>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">Aún no registras hijos/as. (Agrégalos desde /admin/ por ahora)</p>
+  {% endfor %}
+</div>
+{% endblock %}

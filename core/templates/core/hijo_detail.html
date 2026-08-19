@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% block title %}{{ hijo.nombre }}{% endblock %}
+{% block content %}
+<a href="{% url 'core:dashboard' %}" class="text-decoration-none">&larr; volver</a>
+<h3 class="mt-2">{{ hijo.nombre }} <small class="text-muted">({{ edad }} años)</small></h3>
+<span class="badge bg-secondary mb-4">{{ hijo.get_diagnostico_display }}</span>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <h5><span class="badge badge-ods4">ODS 4</span> Guías recomendadas para {{ hijo.nombre }}</h5>
+    {% for g in guias_recomendadas %}
+      <div class="card p-3 mb-2">
+        <span class="badge bg-secondary mb-1" style="width:fit-content">{{ g.get_tipo_display }}</span>
+        <a href="{% url 'core:guia_detail' g.id %}" class="fw-bold text-decoration-none">{{ g.titulo }}</a>
+        <p class="mb-0 mt-1">{{ g.resumen }}</p>
+      </div>
+    {% empty %}
+      <p class="text-muted">Todavía no hay guías cargadas para este diagnóstico.</p>
+    {% endfor %}
+    <a href="{% url 'core:guias_list' %}" class="btn btn-sm btn-outline-primary mt-2">Ver todas las guías &rarr;</a>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <h5><span class="badge badge-ods3">ODS 3</span> Próximos controles</h5>
+    {% for c in controles %}
+      <div class="card p-3 mb-2">
+        <strong>{{ c.motivo }}</strong>
+        <small class="text-muted d-block">{{ c.fecha|date:"d-m-Y H:i" }}{% if c.especialista %} · {{ c.especialista.nombre }}{% endif %}</small>
+      </div>
+    {% empty %}
+      <p class="text-muted">Sin controles pendientes.</p>
+    {% endfor %}
+
+    <h5 class="mt-4">📋 Últimos hitos</h5>
+    {% for h in hitos %}
+      <div class="card p-3 mb-2">
+        <strong>{{ h.titulo }}</strong>
+        <small class="text-muted d-block">{{ h.fecha|date:"d-m-Y" }}</small>
+      </div>
+    {% empty %}
+      <p class="text-muted">Sin hitos registrados aún.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

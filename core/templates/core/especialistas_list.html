@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% block title %}Especialistas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h3><span class="badge badge-ods3">ODS 3</span> Especialistas en tu comuna</h3>
+  <a href="{% url 'core:especialista_create' %}" class="btn btn-primary">+ Agregar especialista</a>
+</div>
+<p class="text-muted">Directorio abierto a la comunidad. Los aportes nuevos quedan "pendientes de verificación" hasta que un administrador los confirme.</p>
+
+<table class="table bg-white mt-3">
+  <thead><tr><th>Nombre</th><th>Especialidad</th><th>Fonasa</th><th>Isapre</th><th>Teléfono</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for e in especialistas %}
+    <tr>
+      <td>{{ e.nombre }}</td>
+      <td>{{ e.get_especialidad_display }}</td>
+      <td>{% if e.atiende_fonasa %}✅{% else %}—{% endif %}</td>
+      <td>{% if e.atiende_isapre %}✅{% else %}—{% endif %}</td>
+      <td>{{ e.telefono|default:"—" }}</td>
+      <td>
+        {% if e.verificado %}
+          <span class="badge bg-success">Verificado</span>
+        {% elif e.agregado_por %}
+          <span class="badge bg-warning text-dark">Pendiente de verificación</span>
+        {% else %}
+          <span class="badge bg-secondary">Oficial</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-muted">No hay especialistas cargados en tu comuna. ¡Agrega el primero!</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

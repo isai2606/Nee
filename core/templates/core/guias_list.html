@@ -1,0 +1,59 @@
+{% extends "core/base.html" %}
+{% block title %}Guías y rutinas{% endblock %}
+{% block content %}
+<h3><span class="badge badge-ods4">ODS 4</span> Guías, rutinas y consejos</h3>
+<p class="text-muted">Filtra por diagnóstico y/o por la situación que estás viviendo.</p>
+
+<form method="get" class="row g-2 mb-4 bg-white p-3 rounded shadow-sm">
+  <div class="col-md-3">
+    <select name="diagnostico" class="form-select">
+      <option value="">Todos los diagnósticos</option>
+      {% for d in diagnosticos %}
+        <option value="{{ d.id }}" {% if filtro_diagnostico == d.id|stringformat:"s" %}selected{% endif %}>{{ d.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="situacion" class="form-select">
+      <option value="">Todas las situaciones</option>
+      {% for s in situaciones %}
+        <option value="{{ s.id }}" {% if filtro_situacion == s.id|stringformat:"s" %}selected{% endif %}>{{ s.icono }} {{ s.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select name="tipo" class="form-select">
+      <option value="">Todo tipo</option>
+      {% for val, label in tipos %}
+        <option value="{{ val }}" {% if filtro_tipo == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="q" class="form-control" placeholder="Buscar..." value="{{ filtro_q }}">
+  </div>
+  <div class="col-md-1">
+    <button class="btn btn-primary w-100" type="submit">Buscar</button>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for g in guias %}
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <div class="d-flex justify-content-between">
+        <span class="badge bg-secondary mb-2">{{ g.get_tipo_display }}</span>
+        {% if g.especialidad_recomendada %}<span class="badge badge-ods3">🩺 sugiere especialista</span>{% endif %}
+      </div>
+      <h5><a href="{% url 'core:guia_detail' g.id %}" class="text-decoration-none">{{ g.titulo }}</a></h5>
+      <p class="text-muted mb-2">{{ g.resumen }}</p>
+      <div>
+        {% for s in g.situaciones.all %}<span class="badge bg-light text-dark border me-1">{{ s.icono }} {{ s.nombre }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No encontramos guías con esos filtros. Prueba con otros criterios.</p>
+  {% endfor %}
+</div>
+{% endblock %}

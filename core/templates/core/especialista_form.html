@@ -1,0 +1,34 @@
+{% extends "core/base.html" %}
+{% block title %}Agregar especialista{% endblock %}
+{% block content %}
+<div class="col-md-6 mx-auto">
+  <h3 class="mb-3">Agregar especialista</h3>
+  <p class="text-muted">Tu aporte quedará visible como "pendiente de verificación" hasta que un admin lo confirme.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-2">
+      <label class="form-label">Nombre</label>
+      {{ form.nombre }}
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Especialidad</label>
+      {{ form.especialidad }}
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Comuna</label>
+      {{ form.comuna }}
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Teléfono (opcional)</label>
+      {{ form.telefono }}
+    </div>
+    <div class="form-check mb-1">
+      {{ form.atiende_fonasa }} <label class="form-check-label">Atiende Fonasa</label>
+    </div>
+    <div class="form-check mb-3">
+      {{ form.atiende_isapre }} <label class="form-check-label">Atiende Isapre</label>
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Guardar</button>
+  </form>
+</div>
+{% endblock %}

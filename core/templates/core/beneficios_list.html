@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block title %}Beneficios{% endblock %}
+{% block content %}
+<h3><span class="badge badge-ods10">ODS 10</span> Beneficios disponibles en {{ familia.comuna }}</h3>
+<div class="row g-3 mt-2">
+  {% for b in beneficios %}
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>{{ b.nombre }}</h5>
+      <small class="text-muted">{{ b.institucion }} · {{ b.get_ambito_display }}</small>
+      <p class="mt-2 mb-1">{{ b.descripcion|truncatewords:25 }}</p>
+      {% if b.url_postulacion %}<a href="{{ b.url_postulacion }}" target="_blank">Postular &rarr;</a>{% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No hay beneficios cargados todavía.</p>
+  {% endfor %}
+</div>
+{% endblock %}

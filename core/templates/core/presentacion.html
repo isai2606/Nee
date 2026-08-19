@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+{% block title %}Apoyo Familias — Presentación del proyecto{% endblock %}
+{% block content %}
+
+<div class="p-4 mb-4 rounded" style="background:#2b3a67; color:white;">
+  <h1>🧩 Apoyo Familias</h1>
+  <p class="lead mb-0">
+    Plataforma de apoyo para padres, madres y cuidadores de niños/as con TEA, Síndrome de Down,
+    TDAH y otras condiciones — información práctica, red de especialistas y beneficios, en un solo lugar.
+  </p>
+</div>
+
+<h4 class="mb-3">Objetivos de Desarrollo Sostenible que aborda</h4>
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <div class="card p-3 h-100">
+      <span class="badge badge-ods4 mb-2" style="width:fit-content">ODS 4 — Educación de calidad</span>
+      <p class="mb-1">Meta 4.5: eliminar disparidades e igualar el acceso a la educación para personas con discapacidad.</p>
+      <small class="text-muted">→ Módulo de <strong>Guías y rutinas</strong>, filtrable por diagnóstico y situación.</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 h-100">
+      <span class="badge badge-ods10 mb-2" style="width:fit-content">ODS 10 — Reducción de desigualdades</span>
+      <p class="mb-1">Meta 10.2: promover la inclusión social y económica de todas las personas.</p>
+      <small class="text-muted">→ Módulo de <strong>Beneficios</strong>, filtrado automáticamente por comuna.</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 h-100">
+      <span class="badge badge-ods3 mb-2" style="width:fit-content">ODS 3 — Salud y bienestar</span>
+      <p class="mb-1">Meta 3.8: avanzar hacia la cobertura sanitaria universal.</p>
+      <small class="text-muted">→ Módulo de <strong>Especialistas</strong>, directorio abierto a la comunidad.</small>
+    </div>
+  </div>
+</div>
+
+<h4 class="mb-3">En números</h4>
+<div class="row g-3 mb-5 text-center">
+  <div class="col-6 col-md-2">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.guias }}</h2><small class="text-muted">Guías publicadas</small></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.diagnosticos_cubiertos }}/{{ stats.diagnosticos_totales }}</h2><small class="text-muted">Diagnósticos con contenido</small></div>
+  </div>
+  <div class="col-6 col-md-2">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.especialistas }}</h2><small class="text-muted">Especialistas</small></div>
+  </div>
+  <div class="col-6 col-md-2">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.especialistas_comunidad }}</h2><small class="text-muted">Aportados por la comunidad</small></div>
+  </div>
+  <div class="col-6 col-md-1">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.beneficios }}</h2><small class="text-muted">Beneficios</small></div>
+  </div>
+  <div class="col-6 col-md-2">
+    <div class="card p-3"><h2 class="mb-0">{{ stats.comentarios }}</h2><small class="text-muted">Comentarios de apoyo</small></div>
+  </div>
+</div>
+
+<h4 class="mb-3">Ejemplos de contenido ya cargado</h4>
+<div class="row g-3 mb-5">
+  {% for g in guias_destacadas %}
+  <div class="col-md-4">
+    <div class="card p-3 h-100">
+      <span class="badge bg-secondary mb-2" style="width:fit-content">{{ g.get_tipo_display }}</span>
+      <strong>{{ g.titulo }}</strong>
+      <p class="text-muted mt-1 mb-0">{{ g.resumen }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="text-center mb-4">
+  {% if user.is_authenticated %}
+    <a href="{% url 'core:dashboard' %}" class="btn btn-primary btn-lg">Entrar a la app &rarr;</a>
+  {% else %}
+    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Ingresar a la demo &rarr;</a>
+  {% endif %}
+</div>
+{% endblock %}
